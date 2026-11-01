@@ -1,7 +1,7 @@
 <x-filament-panels::page>
     @include('filawarden::partials.theme-styles')
 
-    <div class="space-y-6 max-w-full overflow-x-hidden" wire:poll.30s="refreshSchedule">
+    <div class="space-y-6 max-w-full overflow-x-hidden" wire:poll.120s.visible="refreshSchedule">
         @php
             $isHealthy = $scheduleData['is_healthy'] ?? false;
             $checkedAt = \Carbon\Carbon::parse($scheduleData['checked_at'] ?? now());

@@ -1,7 +1,7 @@
 <x-filament-panels::page>
     @include('filawarden::partials.theme-styles')
 
-    <div class="space-y-6 max-w-full overflow-x-hidden" wire:poll.30s="refreshData">
+    <div class="space-y-6 max-w-full overflow-x-hidden" wire:poll.120s.visible="refreshData">
         @php
             $checkedAt = \Carbon\Carbon::parse($healthData['checked_at'] ?? now());
             $hitRate = (float) ($healthData['buffer_hit_rate'] ?? 99.5);

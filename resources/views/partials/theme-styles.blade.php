@@ -656,11 +656,10 @@ body:has(#fi-main-content [wire\:name*="FilaWardenAdvanced\\Filament\\Pages"]) .
     width: 100vw !important;
     height: 100vh !important;
     z-index: 99999 !important;
-    pointer-events: auto !important;
-    cursor: wait !important;
+    pointer-events: none !important;
+    cursor: default !important;
     overflow: hidden !important;
-    background: rgba(15, 23, 42, 0.45) !important;
-    animation: fw-page-blink 1.25s ease-in-out infinite !important;
+    background: transparent !important;
 }
 .fw-shimmer-sweep-beam {
     position: absolute !important;

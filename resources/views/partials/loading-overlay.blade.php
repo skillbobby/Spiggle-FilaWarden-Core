@@ -28,32 +28,29 @@
             isPreview = true;
             isActive = true;
         }
-        document.addEventListener('livewire:navigating', () => startLoading(0));
-        document.addEventListener('livewire:navigated', () => stopLoading());
-        window.addEventListener('beforeunload', () => startLoading(0));
-        window.addEventListener('pageshow', () => stopLoading());
+        const isFilaWardenPath = (value) => {
+            if (! value) {
+                return false;
+            }
 
-        const setupHooks = () => {
-            if (window.Livewire && window.Livewire.hook) {
-                window.Livewire.hook('commit', ({ commit, respond }) => {
-                    const isModalInspect = commit && commit.calls && commit.calls.some(c =>
-                        ['inspectCheck', 'inspectLogEntry', 'inspectJob', 'inspectRisk', 'inspectIncident', 'inspectQuery', 'inspectFinding'].includes(c.method)
-                    );
-                    if (!isModalInspect) {
-                        startLoading(100);
-                    }
-                    respond(() => {
-                        stopLoading();
-                    });
-                });
+            try {
+                const path = new URL(value, window.location.origin).pathname;
+
+                return /\/filawarden(?:\/|$)/.test(path);
+            } catch (error) {
+                return false;
             }
         };
 
-        if (window.Livewire) {
-            setupHooks();
-        } else {
-            document.addEventListener('livewire:init', setupHooks);
-        }
+        document.addEventListener('livewire:navigating', (event) => {
+            const destination = event?.detail?.url || document.activeElement?.href || '';
+
+            if (isFilaWardenPath(destination)) {
+                startLoading(250);
+            }
+        });
+        document.addEventListener('livewire:navigated', () => stopLoading());
+        window.addEventListener('pageshow', () => stopLoading());
     "
     x-show="isActive"
     x-transition:enter="transition ease-out duration-150"
